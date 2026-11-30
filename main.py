@@ -171,6 +171,9 @@ async def on_ready():
     print(f"{bot.user} is up")
 
     try:
+        for guild in bot.guilds:
+            print(f"Name: {guild.name:<25}, Members: {guild.member_count}, ID: {guild.id}")
+
         await update_games()
         await bot.load_live_status_messages()
 
@@ -317,8 +320,9 @@ def format_game_status(game: str, data: dict) -> str:
     game_name = GAME_DETAILS[game]["name"]
     emoji = bot.get_emoji(GAME_DETAILS[game]["emoji"])
     player_count = data["playerCount"]
+    popularity = data["popularity"].capitalize()
 
-    return f"{emoji} **{game_name}**\n Players: **{player_count}**\n Game Status: **{data['popularity']}**"
+    return f"{emoji} **{game_name}**\n Players: **{player_count}**\n Game Status: **{popularity}**"
 
 def build_status_message(game: str) -> str:
     status_parts = []
